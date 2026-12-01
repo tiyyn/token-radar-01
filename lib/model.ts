@@ -64,10 +64,16 @@ export const MODEL: ModelConstants = {
 };
 
 /** The model's version label: the dashboard names it and the rules quote it. */
-export const MODEL_VERSION = 'radar-1';
+export const MODEL_VERSION = 'radar-2';
+// Revision 1: bumped from radar-1 after re-running the starter on the sealed
+// 2026-11-14 snapshot (758 protocols, 40 on the watchlist) and verifying the
+// 200-row board. base_multiple stays 0.25: ranking is TVL-driven, and changing
+// it scales every implied value the same way, so it would not change the order.
 
 /** How many pre-token protocols below the watchlist floor the early radar carries, by TVL. */
 export const EARLY_ROWS = 160;
+// Revision 2: 160 early + 24 live = 200 rows total, above the gate's 100-row
+// minimum, and the 40-protocol watchlist is fully covered inside those rows.
 
 /** How many live-token protocols the Live token view carries, by market cap. */
 export const LIVE_ROWS = 24;
